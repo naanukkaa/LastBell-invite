@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ბოლო ზარი 2026 — მოსაწვევი</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cinzel:wght@400;500;600&family=Noto+Serif+Georgian:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ===== CSS VARIABLES ===== */
+  :root {
+    --cream: #F7F3EC;
+    --ivory: #FAF7F2;
+    --ivory-deep: #EDE8DE;
+    --blue-soft: #7BA7BC;
+    --blue-light: #A8C5D4;
+    --blue-pale: #D4E5EE;
+    --gold: #C9A84C;
+    --gold-light: #DFC07A;
+    --gold-pale: #F0DFA8;
+    --white: #FFFFFF;
+    --text-dark: #2C2416;
+    --text-mid: #5C5040;
+    --text-light: #8C7E6E;
+    --shadow-soft: 0 4px 30px rgba(44, 36, 22, 0.08);
+    --shadow-gold: 0 2px 20px rgba(201, 168, 76, 0.2);
+  }
+
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+
+  body {
+    background: var(--cream);
+    color: var(--text-dark);
+    font-family: 'Noto Serif Georgian', 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* ===== ENVELOPE OVERLAY ===== */
+  #envelope-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--cream);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  #envelope-overlay.opening {
+    animation: envelopeOpen 1.2s ease forwards;
+  }
+
+  @keyframes envelopeOpen {
+    0% { opacity: 1; transform: scale(1); }
+    40% { opacity: 1; transform: scale(1.05); }
+    100% { opacity: 0; transform: scale(1.15) translateY(-30px); pointer-events: none; }
+  }
+
+  .envelope-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    animation: floatEnvelope 3s ease-in-out infinite;
+  }
+
+  @keyframes floatEnvelope {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .envelope-svg {
+    width: clamp(200px, 45vw, 340px);
+    filter: drop-shadow(0 20px 60px rgba(201, 168, 76, 0.25));
+  }
+
+  .envelope-label {
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.2em;
+    font-size: clamp(0.65rem, 2vw, 0.85rem);
+    color: var(--text-light);
+    text-transform: uppercase;
+  }
+
+  .envelope-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 5vw, 2.2rem);
+    font-weight: 300;
+    color: var(--text-dark);
+    font-style: italic;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.2rem;
+  }
+
+  .envelope-seal {
+    width: 56px;
+    height: 56px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.4rem;
+    box-shadow: 0 4px 20px rgba(201, 168, 76, 0.4);
+    animation: sealPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes sealPulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(201, 168, 76, 0.4); }
+    50% { box-shadow: 0 4px 40px rgba(201, 168, 76, 0.7); }
+  }
+
+  .click-hint {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    animation: fadeInOut 2s ease-in-out infinite;
+    margin-top: 3rem;
+  }
+
+  @keyframes fadeInOut {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  #main-content {
+    opacity: 0;
+    transition: opacity 1s ease 0.3s;
+  }
+
+  #main-content.visible { opacity: 1; }
+
+  /* ===== DECORATIVE DIVIDER ===== */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem auto;
+    max-width: 300px;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .divider-diamond {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* ===== HERO SECTION ===== */
+  #hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 2rem;
+    background: var(--ivory);
+  }
+
+  .hero-bg-ornament {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .hero-bg-ornament::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(123, 167, 188, 0.1) 0%, transparent 70%);
+  }
+
+  .hero-bg-ornament::after {
+    content: '';
+    position: absolute;
+    bottom: -150px;
+    left: -150px;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201, 168, 76, 0.08) 0%, transparent 70%);
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.6rem, 1.8vw, 0.78rem);
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-school {
+    font-family: 'Noto Serif Georgian', serif;
+    font-size: clamp(0.75rem, 2vw, 0.9rem);
+    font-weight: 300;
+    color: var(--text-light);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+    max-width: 600px;
+    line-height: 1.5;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 12vw, 8rem);
+    font-weight: 300;
+    line-height: 0.9;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+    position: relative;
+  }
+
+  .hero-title span {
+    display: block;
+    font-style: italic;
+    color: var(--blue-soft);
+  }
+
+  .hero-year {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.2rem, 4vw, 2.4rem);
+    font-weight: 400;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .hero-date-badge {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    padding: 1rem 2.5rem;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1s forwards;
+    box-shadow: var(--shadow-gold);
+  }
+
+  .hero-date-badge .date-day {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 7vw, 4rem);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--text-dark);
+  }
+
+  .hero-date-badge .date-month {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .hero-date-badge .date-time {
+    font-family: 'Noto Serif Georgian', serif;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    letter-spacing: 0.1em;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.5s forwards;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(180deg, var(--gold), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
+    50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+    100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ===== SECTION BASE ===== */
+  section {
+    padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 3rem);
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .section-full {
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(1.5rem, 5vw, 3rem);
+  }
+
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em {
+    color: var(--blue-soft);
+    font-style: italic;
+  }
+
+  .section-text {
+    font-family: 'Noto Serif Georgian', serif;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    color: var(--text-mid);
+    max-width: 620px;
+    line-height: 1.8;
+  }
+
+  /* ===== DESCRIPTION SECTION ===== */
+  #description {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    background: var(--ivory);
+    border-radius: 0;
+    position: relative;
+  }
+
+  @media (min-width: 768px) {
+    #description {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+  }
+
+  .desc-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .desc-ornament {
+    width: clamp(200px, 45vw, 320px);
+    height: clamp(200px, 45vw, 320px);
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-pale), var(--ivory-deep));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .desc-ornament::before {
+    content: '';
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    border: 1px solid rgba(201, 168, 76, 0.2);
+  }
+
+  .desc-ornament::after {
+    content: '';
+    position: absolute;
+    inset: -24px;
+    border-radius: 50%;
+    border: 1px dashed rgba(201, 168, 76, 0.15);
+  }
+
+  .desc-ornament-icon {
+    font-size: clamp(4rem, 10vw, 5.5rem);
+    animation: rotateIcon 20s linear infinite;
+  }
+
+  @keyframes rotateIcon {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .desc-features {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .desc-feature {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1.2rem;
+    background: rgba(255,255,255,0.6);
+    border-left: 2px solid var(--gold);
+    border-radius: 1px;
+  }
+
+  .desc-feature-icon { font-size: 1.2rem; }
+
+  .desc-feature-text {
+    font-family: 'Noto Serif Georgian', serif;
+    font-size: 0.85rem;
+    color: var(--text-mid);
+  }
+
+  /* ===== PHOTO GALLERY ===== */
+  #gallery {
+    background: var(--cream);
+    overflow: visible;
+  }
+
+  .gallery-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .photo-collage {
+    position: relative;
+    min-height: clamp(500px, 80vw, 760px);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .photo-item {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: default;
+    transition: transform 0.3s ease, z-index 0s;
+  }
+
+  .photo-item:hover {
+    z-index: 10;
+  }
+
+  .photo-item:hover .photo-circle {
+    transform: scale(1.08);
+  }
+
+  .photo-circle-wrap {
+    position: relative;
+    filter: drop-shadow(0 8px 25px rgba(44, 36, 22, 0.15));
+  }
+
+  .photo-circle {
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease;
+  }
+
+  .photo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Torn paper mask using SVG clip path */
+  .photo-torn-mask {
+    position: absolute;
+    inset: -6px;
+    pointer-events: none;
+  }
+
+  .photo-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--text-mid);
+    text-align: center;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+  }
+
+  /* Photo positions - staggered collage */
+  .photo-item:nth-child(1) { left: 5%; top: 2%; }
+  .photo-item:nth-child(2) { left: 25%; top: 15%; }
+  .photo-item:nth-child(3) { left: 52%; top: 0%; }
+  .photo-item:nth-child(4) { left: 73%; top: 12%; }
+  .photo-item:nth-child(5) { left: 2%; top: 42%; }
+  .photo-item:nth-child(6) { left: 35%; top: 48%; }
+  .photo-item:nth-child(7) { left: 62%; top: 42%; }
+  .photo-item:nth-child(8) { left: 80%; top: 52%; }
+  .photo-item:nth-child(9) { left: 12%; top: 72%; }
+  .photo-item:nth-child(10) { left: 40%; top: 78%; }
+  .photo-item:nth-child(11) { left: 65%; top: 72%; }
+
+  /* Rotations */
+  .photo-item:nth-child(1) { transform: rotate(-4deg); z-index: 3; }
+  .photo-item:nth-child(2) { transform: rotate(3deg); z-index: 4; }
+  .photo-item:nth-child(3) { transform: rotate(-2deg); z-index: 2; }
+  .photo-item:nth-child(4) { transform: rotate(5deg); z-index: 3; }
+  .photo-item:nth-child(5) { transform: rotate(3deg); z-index: 4; }
+  .photo-item:nth-child(6) { transform: rotate(-3deg); z-index: 5; }
+  .photo-item:nth-child(7) { transform: rotate(4deg); z-index: 3; }
+  .photo-item:nth-child(8) { transform: rotate(-5deg); z-index: 4; }
+  .photo-item:nth-child(9) { transform: rotate(2deg); z-index: 3; }
+  .photo-item:nth-child(10) { transform: rotate(-4deg); z-index: 5; }
+  .photo-item:nth-child(11) { transform: rotate(3deg); z-index: 4; }
+
+  /* photo sizes: S=80px M=100px L=120px */
+  .photo-s .photo-circle { width: 80px; height: 80px; }
+  .photo-m .photo-circle { width: 105px; height: 105px; }
+  .photo-l .photo-circle { width: 130px; height: 130px; }
+
+  @media (max-width: 600px) {
+    .photo-collage { min-height: 700px; }
+    .photo-item:nth-child(1) { left: 3%; top: 0%; }
+    .photo-item:nth-child(2) { left: 45%; top: 5%; }
+    .photo-item:nth-child(3) { left: 68%; top: 0%; }
+    .photo-item:nth-child(4) { left: 20%; top: 18%; }
+    .photo-item:nth-child(5) { left: 55%; top: 22%; }
+    .photo-item:nth-child(6) { left: 3%; top: 38%; }
+    .photo-item:nth-child(7) { left: 38%; top: 40%; }
+    .photo-item:nth-child(8) { left: 68%; top: 42%; }
+    .photo-item:nth-child(9) { left: 10%; top: 60%; }
+    .photo-item:nth-child(10) { left: 42%; top: 63%; }
+    .photo-item:nth-child(11) { left: 65%; top: 68%; }
+    .photo-s .photo-circle { width: 65px; height: 65px; }
+    .photo-m .photo-circle { width: 82px; height: 82px; }
+    .photo-l .photo-circle { width: 100px; height: 100px; }
+  }
+
+  /* ===== COUNTDOWN SECTION ===== */
+  #countdown-section {
+    background: linear-gradient(160deg, var(--text-dark) 0%, #1a1510 100%);
+    color: var(--white);
+    text-align: center;
+    padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 3rem);
+    max-width: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #countdown-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(123, 167, 188, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 50%, rgba(201, 168, 76, 0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .countdown-inner { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+
+  .countdown-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .countdown-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--white);
+    margin-bottom: 3rem;
+  }
+
+  .countdown-grid {
+    display: flex;
+    justify-content: center;
+    gap: clamp(1rem, 4vw, 2.5rem);
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .countdown-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: clamp(70px, 15vw, 110px);
+  }
+
+  .countdown-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 9vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--white);
+    position: relative;
+    transition: transform 0.15s ease;
+    min-width: 2ch;
+    text-align: center;
+  }
+
+  .countdown-number.tick {
+    animation: numberTick 0.15s ease;
+  }
+
+  @keyframes numberTick {
+    0% { transform: translateY(-6px); opacity: 0.6; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  .countdown-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: rgba(201, 168, 76, 0.7);
+    text-transform: uppercase;
+  }
+
+  .countdown-sep {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    color: rgba(201, 168, 76, 0.4);
+    line-height: 1.2;
+    animation: sepBlink 1s step-end infinite;
+    align-self: flex-start;
+    margin-top: 0.15em;
+  }
+
+  @keyframes sepBlink {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0; }
+  }
+
+  .countdown-started {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-style: italic;
+    color: var(--gold-light);
+    display: none;
+    animation: fadeIn 1s ease;
+    padding: 1rem 2rem;
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    border-radius: 2px;
+  }
+
+  /* ===== LOCATION SECTION ===== */
+  #location {
+    background: var(--ivory);
+    max-width: none;
+  }
+
+  .location-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(1.5rem, 5vw, 3rem);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .location-inner {
+      grid-template-columns: 1fr 1.2fr;
+    }
+  }
+
+  .location-address {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .address-line {
+    font-family: 'Noto Serif Georgian', serif;
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  .address-line strong {
+    color: var(--text-dark);
+    font-weight: 500;
+  }
+
+  .map-container {
+    width: 100%;
+    height: clamp(250px, 40vw, 380px);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    border: 1px solid rgba(201, 168, 76, 0.15);
+  }
+
+  .map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* Animated pin overlay hint */
+  .map-pin-hint {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 2;
+    animation: pinBounce 2s ease-in-out infinite;
+    font-size: 2.5rem;
+    display: none;
+  }
+
+  @keyframes pinBounce {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+    50% { transform: translate(-50%, -50%) translateY(-10px); }
+  }
+
+  /* ===== DRESS CODE SECTION ===== */
+  #dresscode {
+    text-align: center;
+    background: var(--cream);
+  }
+
+  .dress-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .dress-card {
+    flex: 1 1 clamp(150px, 25vw, 220px);
+    max-width: 220px;
+    padding: 2rem 1.5rem;
+    background: var(--ivory);
+    border: 1px solid rgba(201, 168, 76, 0.15);
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .dress-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 40px rgba(44, 36, 22, 0.12);
+  }
+
+  .dress-card-icon { font-size: 2.2rem; }
+
+  .dress-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--text-dark);
+  }
+
+  .dress-card-text {
+    font-family: 'Noto Serif Georgian', serif;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  /* ===== RSVP SECTION ===== */
+  #rsvp {
+    background: linear-gradient(160deg, var(--text-dark) 0%, #1a1510 100%);
+    color: var(--white);
+    max-width: none;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #rsvp::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(123, 167, 188, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .rsvp-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 clamp(1.5rem, 5vw, 3rem);
+  }
+
+  .rsvp-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: left;
+  }
+
+  .form-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .form-input {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(201, 168, 76, 0.25);
+    border-radius: 2px;
+    padding: 0.9rem 1.2rem;
+    color: var(--white);
+    font-family: 'Noto Serif Georgian', serif;
+    font-size: 0.95rem;
+    transition: border-color 0.3s ease, background 0.3s ease;
+    width: 100%;
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: rgba(201, 168, 76, 0.6);
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  .form-input::placeholder { color: rgba(255, 255, 255, 0.35); }
+
+  .radio-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .radio-option {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .radio-option input[type="radio"] { display: none; }
+
+  .radio-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid rgba(201, 168, 76, 0.25);
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: 'Noto Serif Georgian', serif;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    transition: all 0.3s ease;
+    background: rgba(255,255,255,0.04);
+    user-select: none;
+  }
+
+  .radio-option input:checked + .radio-label {
+    border-color: var(--gold);
+    background: rgba(201, 168, 76, 0.12);
+    color: var(--gold-light);
+  }
+
+  .radio-label:hover {
+    border-color: rgba(201, 168, 76, 0.5);
+    color: var(--white);
+  }
+
+  .btn-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    padding: 1.1rem 3rem;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--text-dark);
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 25px rgba(201, 168, 76, 0.3);
+    font-weight: 500;
+    width: 100%;
+  }
+
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 35px rgba(201, 168, 76, 0.45);
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  }
+
+  .btn-submit:active { transform: translateY(0); }
+
+  .btn-icon { font-size: 1.1rem; }
+
+  .rsvp-note {
+    margin-top: 1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.35);
+    text-align: center;
+  }
+
+  /* ===== CLOSING SECTION ===== */
+  #closing {
+    min-height: 100svh;
+    background: linear-gradient(180deg, var(--cream) 0%, var(--ivory-deep) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    max-width: none;
+    padding: 4rem 2rem;
+  }
+
+  #particles-canvas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .closing-inner { position: relative; z-index: 1; }
+
+  .closing-subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .closing-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 10vw, 7rem);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+  }
+
+  .closing-title span {
+    display: block;
+    font-style: italic;
+    color: var(--blue-soft);
+  }
+
+  .closing-year {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    margin-bottom: 2.5rem;
+  }
+
+  .closing-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    font-style: italic;
+    color: var(--text-mid);
+    max-width: 550px;
+    line-height: 1.7;
+    padding: 1.5rem 2rem;
+    border-left: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+    position: relative;
+    text-align: center;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  nav.scrolled {
+    background: rgba(247, 243, 236, 0.92);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 20px rgba(44, 36, 22, 0.08);
+  }
+
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--text-dark);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--text-light);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+  }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ===== HELPERS ===== */
+  .text-center { text-align: center; }
+  .mt-1 { margin-top: 0.5rem; }
+  .mt-2 { margin-top: 1rem; }
+  .mt-3 { margin-top: 1.5rem; }
+
+  /* ===== SVG DEFS for torn paper mask ===== */
+  .torn-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    overflow: visible;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ===== ENVELOPE OVERLAY ===== -->
+<div id="envelope-overlay">
+  <div class="envelope-wrap">
+    <div style="text-align:center; margin-bottom:0.5rem;">
+      <div class="envelope-title">დახურული მოსაწვევი</div>
+      <div class="envelope-label">შეხებით გახსენი</div>
+    </div>
+    <svg class="envelope-svg" viewBox="0 0 340 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="soft-shadow">
+          <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#C9A84C" flood-opacity="0.2"/>
+        </filter>
+      </defs>
+      <!-- Envelope body -->
+      <rect x="10" y="40" width="320" height="190" rx="4" fill="#FAF7F2" stroke="#C9A84C" stroke-width="1" filter="url(#soft-shadow)"/>
+      <!-- Envelope flap (back) -->
+      <path d="M10 40 L170 140 L330 40 Z" fill="#EDE8DE" stroke="#C9A84C" stroke-width="1"/>
+      <!-- Bottom fold lines -->
+      <path d="M10 230 L130 140" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+      <path d="M330 230 L210 140" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+      <!-- Seal -->
+      <circle cx="170" cy="148" r="28" fill="#C9A84C"/>
+      <circle cx="170" cy="148" r="22" fill="none" stroke="#F0DFA8" stroke-width="1"/>
+      <text x="170" y="154" font-size="18" text-anchor="middle" fill="#FAF7F2">🔔</text>
+      <!-- Gold ornament lines -->
+      <line x1="60" y1="175" x2="130" y2="175" stroke="rgba(201,168,76,0.35)" stroke-width="1"/>
+      <line x1="210" y1="175" x2="280" y2="175" stroke="rgba(201,168,76,0.35)" stroke-width="1"/>
+      <text x="170" y="180" font-size="7" text-anchor="middle" fill="rgba(201,168,76,0.7)" font-family="Georgia, serif" letter-spacing="3">LAST BELL 2026</text>
+      <!-- Corner ornaments -->
+      <path d="M20 50 L40 50 M20 50 L20 70" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+      <path d="M320 50 L300 50 M320 50 L320 70" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+      <path d="M20 220 L40 220 M20 220 L20 200" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+      <path d="M320 220 L300 220 M320 220 L320 200" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+    </svg>
+    <div class="click-hint">შეეხე გასახსნელად</div>
+  </div>
+</div>
+
+<!-- ===== SVG DEFS for torn paper ===== -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden;">
+  <defs>
+    <clipPath id="torn-clip-s" clipPathUnits="objectBoundingBox">
+      <path d="M0.5,0 C0.6,0 0.72,-0.02 0.82,0.05 C0.9,0.1 1.02,0.15 1,0.28 C0.98,0.4 1.05,0.48 1,0.58 C0.95,0.68 1.02,0.75 0.98,0.85 C0.93,0.95 0.82,1.02 0.7,1 C0.58,0.98 0.5,1.04 0.38,1 C0.26,0.96 0.18,1.02 0.1,0.95 C0.02,0.88 -0.02,0.78 0.02,0.68 C0.06,0.58 -0.02,0.5 0.02,0.4 C0.06,0.3 -0.01,0.2 0.05,0.12 C0.12,0.04 0.22,-0.02 0.32,0.02 C0.4,0.05 0.42,-0.01 0.5,0 Z"/>
+    </clipPath>
+    <clipPath id="torn-clip-m" clipPathUnits="objectBoundingBox">
+      <path d="M0.5,0 C0.62,-0.02 0.7,0.04 0.8,0.02 C0.9,0 0.98,0.1 1,0.22 C1.02,0.32 0.96,0.4 1.01,0.5 C1.06,0.6 0.98,0.7 1.02,0.8 C1.06,0.9 0.95,1 0.83,0.98 C0.71,0.96 0.62,1.03 0.5,1 C0.38,0.97 0.3,1.04 0.2,1 C0.1,0.96 0.02,0.88 0,0.78 C-0.02,0.68 0.04,0.6 0.01,0.5 C-0.02,0.4 0.05,0.3 0,0.2 C-0.05,0.1 0.06,0 0.18,0.02 C0.28,0.04 0.38,-0.02 0.5,0 Z"/>
+    </clipPath>
+  </defs>
+</svg>
+
+<!-- ===== NAVIGATION ===== -->
+<nav id="main-nav">
+  <div class="nav-logo">ბოლო ზარი · 2026</div>
+  <ul class="nav-links">
+    <li><a href="#hero">მისალმება</a></li>
+    <li><a href="#countdown-section">დრო</a></li>
+    <li><a href="#gallery">ფოტო</a></li>
+    <li><a href="#location">ადგილი</a></li>
+    <li><a href="#rsvp">RSVP</a></li>
+  </ul>
+</nav>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div id="main-content">
+
+  <!-- 1. HERO / GREETING -->
+  <section id="hero">
+    <div class="hero-bg-ornament"></div>
+    <div class="hero-eyebrow">მოგიწვევთ</div>
+    <p class="hero-school">სსიპ ქალაქ აბაშის ნოღოხაშის საჯარო სკოლა</p>
+    <h1 class="hero-title">
+      ბოლო
+      <span>ზარი</span>
+    </h1>
+    <div class="hero-year">2 0 2 6</div>
+    <div class="hero-date-badge">
+      <span class="date-day">15</span>
+      <span class="date-month">ივნისი</span>
+      <span class="date-time">20:00 — ქალაქ აბაში</span>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- 2. DESCRIPTION -->
+  <section id="description" class="reveal">
+    <div class="desc-text">
+      <span class="section-label">ღონისძიების აღწერა</span>
+      <h2 class="section-title">ნათელი<br><em>მომავლისკენ</em></h2>
+      <p class="section-text">
+        ეს საღამო ჩვენი საერთო მოგზაურობის დასასრულის და ახალი თავის დაწყების ნიშანია.
+        სიყვარულით, სიხარულით და ერთობლივი მოგონებებით სავსე ღამე გელოდებათ.
+      </p>
+      <div class="desc-features">
+        <div class="desc-feature reveal reveal-delay-1">
+          <span class="desc-feature-icon">🎓</span>
+          <span class="desc-feature-text">კურსდამთავრებულთა ცერემონია</span>
+        </div>
+        <div class="desc-feature reveal reveal-delay-2">
+          <span class="desc-feature-icon">🎵</span>
+          <span class="desc-feature-text">ცეკვა, მუსიკა და საზეიმო სადილი</span>
+        </div>
+        <div class="desc-feature reveal reveal-delay-3">
+          <span class="desc-feature-icon">📸</span>
+          <span class="desc-feature-text">ფოტო-სესია და სამახსოვრო მომენტები</span>
+        </div>
+      </div>
+    </div>
+    <div class="desc-visual reveal reveal-delay-2">
+      <div class="desc-ornament">
+        <div class="desc-ornament-icon">🔔</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider reveal">
+    <div class="divider-line"></div>
+    <div class="divider-diamond"></div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- 3. PHOTO GALLERY -->
+  <section id="gallery">
+    <div class="gallery-header reveal">
+      <span class="section-label">ჩვენი კლასი</span>
+      <h2 class="section-title" style="text-align:center;">მოგონებათა <em>კედელი</em></h2>
+      <p class="section-text" style="margin:0 auto; text-align:center;">
+        თითოეული სახე — უნიკალური ისტორია, საერთო ოცნება.
+      </p>
+    </div>
+    <div class="photo-collage">
+      <!-- Photos — using placeholder avatars; replace src with real student photos -->
+      <div class="photo-item photo-l reveal">
+        <div class="photo-circle-wrap">
+          <div class="photo-circle">
+            <img src="https://api.dicebear.com/8.x/notionists/svg?seed=Anano&backgroundColor=d4e5ee" alt="ანანო">
+          </div>
+        </div>
+        <div class="photo-name">ანანო</div>
+      </div>
+      <div class="photo-item photo-m reveal reveal-delay-1">
+        <div class="photo-circle-wrap">
+          <div class="photo-circle">
+            <img src="https://api.dicebear.com/8.x/notionists/svg?seed=Giorgi&backgroundColor=e8dfc8" alt="გიორგი">
+          </div>
+        </div>
+        <div class="photo-name">გიორგი</div>
+      </div>
+      <div class="photo-item photo-s reveal reveal-delay-2">
+        <div class="photo-circle-wrap">
+          <div class="photo-circle">
+            <img src="https://api.dicebear.com/8.x/notionists/svg?seed=Mariam&backgroundColor=d4e5ee" alt="მარიამ">
+          </div>
+        </div>
+        <div class="photo-name">მარიამ</div>
+      </div>
+      <div class="photo-item photo-l reveal">
+        <div class="photo-circle-wrap">
+          <div class="photo-circle">
+            <img src="https://api.dicebear.com/8.x/notionists/svg?seed=Luka&backgroundColor=e8dfc8" alt="ლუკა">
+          </div>
+        </div>
+        <div class="photo-name">ლუკა</div>
+      </div>
+      <div class="photo-item photo-m reveal reveal-delay-1">
+        <div class="photo-circle-wrap">
+          <div class="photo-circle">
+            <img src="https://api.dicebear.com/8.x/notionists/svg?seed=Nino&backgroundColor=d4e5ee" alt="ნინო">
+          </div>
+        </div>
+        <div class="photo-name">ნინო</div>
+      </div>
+      <div class="photo-item photo-l reveal reveal-delay-2">
+        <div class="photo-circle-wrap">
+          <div class="photo-circle">
+            <img src="https://api.dicebear.com/8.x/notionists/svg?seed=Sandro&backgroundColor=e8dfc8" alt="სანდრო">
+          </div>
+        </div>
+        <div class="photo-name">სანდრო</div>
+      </div>
+      <div class="photo-item photo-s reveal">
+        <div class="photo-circle-wrap">
+          <div class="photo-circle">
+            <img src="https://api.dicebear.com/8.x/notionists/svg?seed=Tamar&backgroundColor=d4e5ee" alt="თამარ">
+          </div>
+        </div>
+        <div class="photo-name">თამარ</div>
+      </div>
+      <div class="photo-item photo-m reveal reveal-delay-1">
+        <div class="photo-circle-wrap">
+          <div class="photo-circle">
+            <img src="https://api.dicebear.com/8.x/notionists/svg?seed=Davit&backgroundColor=e8dfc8" alt="დავით">
+          </div>
+        </div>
+        <div class="photo-name">დავით</div>
+      </div>
+      <div class="photo-item photo-l reveal reveal-delay-2">
+        <div class="photo-circle-wrap">
+          <div class="photo-circle">
+            <img src="https://api.dicebear.com/8.x/notionists/svg?seed=Keti&backgroundColor=d4e5ee" alt="კეთი">
+          </div>
+        </div>
+        <div class="photo-name">კეთი</div>
+      </div>
+      <div class="photo-item photo-s reveal">
+        <div class="photo-circle-wrap">
+          <div class="photo-circle">
+            <img src="https://api.dicebear.com/8.x/notionists/svg?seed=Nika&backgroundColor=e8dfc8" alt="ნიკა">
+          </div>
+        </div>
+        <div class="photo-name">ნიკა</div>
+      </div>
+      <div class="photo-item photo-m reveal reveal-delay-1">
+        <div class="photo-circle-wrap">
+          <div class="photo-circle">
+            <img src="https://api.dicebear.com/8.x/notionists/svg?seed=Elene&backgroundColor=d4e5ee" alt="ელენე">
+          </div>
+        </div>
+        <div class="photo-name">ელენე</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider reveal">
+    <div class="divider-line"></div>
+    <div class="divider-diamond"></div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- 4. COUNTDOWN -->
+  <section id="countdown-section" class="section-full">
+    <div class="countdown-inner">
+      <div class="countdown-eyebrow reveal">ღონისძიებამდე დარჩენილი დრო</div>
+      <div class="countdown-title reveal">15 ივნისი 2026 · 20:00</div>
+      <div class="countdown-grid reveal" id="countdown-grid">
+        <div class="countdown-unit">
+          <div class="countdown-number" id="cd-days">00</div>
+          <div class="countdown-label">დღე</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-unit">
+          <div class="countdown-number" id="cd-hours">00</div>
+          <div class="countdown-label">საათი</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-unit">
+          <div class="countdown-number" id="cd-minutes">00</div>
+          <div class="countdown-label">წუთი</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-unit">
+          <div class="countdown-number" id="cd-seconds">00</div>
+          <div class="countdown-label">წამი</div>
+        </div>
+      </div>
+      <div class="countdown-started" id="event-started">
+        🔔 ღონისძიება დაიწყო
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. LOCATION -->
+  <section id="location" class="section-full reveal" style="padding: clamp(4rem, 8vw, 7rem) 0;">
+    <div class="location-inner">
+      <div class="location-address">
+        <span class="section-label">ადგილი</span>
+        <h2 class="section-title">ჩვენი <em>სკოლა</em></h2>
+        <div style="display:flex;flex-direction:column;gap:0.4rem;margin-top:1rem;">
+          <div class="address-line"><strong>სსიპ ქალაქ აბაშის ნოღოხაშის</strong></div>
+          <div class="address-line"><strong>საჯარო სკოლა</strong></div>
+          <div class="address-line" style="color:var(--text-light);">შუბლაძის ქუჩა N23</div>
+          <div class="address-line" style="color:var(--text-light);">ქ. აბაში, სამეგრელო</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.8rem;margin-top:1.5rem;padding:1rem;background:rgba(123,167,188,0.08);border-left:2px solid var(--blue-soft);border-radius:1px;">
+          <span style="font-size:1.5rem;">📍</span>
+          <div>
+            <div style="font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.3em;color:var(--gold);text-transform:uppercase;margin-bottom:0.2rem;">20:00 — 23:59</div>
+            <div style="font-family:'Noto Serif Georgian',serif;font-size:0.85rem;color:var(--text-mid);">15 ივნისი, 2026</div>
+          </div>
+        </div>
+      </div>
+      <div class="map-container reveal reveal-delay-2">
+        <iframe
+          src="https://maps.google.com/maps?q=Abasha+Nogokhaши+Public+School,+Shubladze+23,+Abasha,+Georgia&z=15&output=embed"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="სკოლის მდებარეობა">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. DRESS CODE -->
+  <section id="dresscode" class="reveal">
+    <span class="section-label text-center" style="display:block;">სტილი</span>
+    <h2 class="section-title text-center">ჩაცმის <em>კოდი</em></h2>
+    <p class="section-text" style="margin:0 auto;text-align:center;">ეს საღამო განსაკუთრებულია — ჩაიცვი ისე, როგორც გრძნობ.</p>
+    <div class="dress-grid">
+      <div class="dress-card reveal reveal-delay-1">
+        <div class="dress-card-icon">🤵</div>
+        <div class="dress-card-title">ბიჭები</div>
+        <div class="dress-card-text">კოსტუმი ან ელეგანტური პარტია. ბნელი ფერები მისასალმებელია.</div>
+      </div>
+      <div class="dress-card reveal reveal-delay-2">
+        <div class="dress-card-icon">👗</div>
+        <div class="dress-card-title">გოგოები</div>
+        <div class="dress-card-text">საღამოს კაბა ან ელეგანტური კომბო. ნებისმიერი ფერი.</div>
+      </div>
+      <div class="dress-card reveal reveal-delay-3">
+        <div class="dress-card-icon">✨</div>
+        <div class="dress-card-title">სტილი</div>
+        <div class="dress-card-text">Formal Elegance — ეს ღამე შენი ბრწყინვალების საჩვენებელია.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider reveal">
+    <div class="divider-line"></div>
+    <div class="divider-diamond"></div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- 7. RSVP -->
+  <section id="rsvp" class="section-full" style="padding: clamp(4rem, 8vw, 7rem) 0;">
+    <div class="rsvp-inner">
+      <div class="reveal">
+        <span class="section-label" style="color:var(--gold);display:block;text-align:center;">დადასტურება</span>
+        <h2 class="section-title" style="color:var(--white);text-align:center;">გვაცნობე <em style="color:var(--blue-light);">მოხვალ</em></h2>
+        <p style="font-family:'Noto Serif Georgian',serif;font-size:0.9rem;color:rgba(255,255,255,0.5);text-align:center;max-width:400px;margin:0 auto;line-height:1.7;">
+          შევსების შემდეგ WhatsApp-ზე გამოგვიგზავნის შეტყობინებას.
+        </p>
+      </div>
+      <div class="rsvp-form reveal reveal-delay-1">
+        <div class="form-group">
+          <label class="form-label" for="rsvp-name">სახელი და გვარი</label>
+          <input type="text" id="rsvp-name" class="form-input" placeholder="შეიყვანე სახელი და გვარი">
+        </div>
+        <div class="form-group">
+          <label class="form-label">დასწრება</label>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" name="attendance" id="rsvp-yes" value="yes" checked>
+              <label class="radio-label" for="rsvp-yes">
+                <span>✓</span> ვესწრები
+              </label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="attendance" id="rsvp-no" value="no">
+              <label class="radio-label" for="rsvp-no">
+                <span>✗</span> ვერ ვესწრები
+              </label>
+            </div>
+          </div>
+        </div>
+        <button class="btn-submit" id="rsvp-submit" onclick="handleRSVP()">
+          <span class="btn-icon">💬</span>
+          WhatsApp-ით გამოგზავნა
+        </button>
+        <p class="rsvp-note">WhatsApp-ი გაიხსნება წინასწარ შევსებული შეტყობინებით</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING SECTION -->
+  <section id="closing" class="section-full">
+    <canvas id="particles-canvas"></canvas>
+    <div class="closing-inner">
+      <div class="closing-subtitle reveal">2026</div>
+      <div class="closing-title reveal">
+        ბოლო
+        <span>ზარი</span>
+      </div>
+      <div class="closing-year reveal">· · · · ·</div>
+      <div class="closing-quote reveal reveal-delay-1">
+        „ერთი ეტაპი სრულდება — ახალი იწყება"
+      </div>
+      <div class="divider reveal reveal-delay-2" style="max-width:200px;margin-top:2rem;">
+        <div class="divider-line"></div>
+        <div class="divider-diamond"></div>
+        <div class="divider-line"></div>
+      </div>
+      <p style="font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.4em;color:var(--text-light);text-transform:uppercase;margin-top:1.5rem;" class="reveal reveal-delay-3">
+        სსიპ ქ. აბაშის ნოღოხაშის საჯარო სკოლა
+      </p>
+    </div>
+  </section>
+
+</div><!-- /#main-content -->
+
+<script>
+// ===== ENVELOPE OPEN =====
+const overlay = document.getElementById('envelope-overlay');
+const mainContent = document.getElementById('main-content');
+
+overlay.addEventListener('click', openEnvelope);
+overlay.addEventListener('touchend', (e) => { e.preventDefault(); openEnvelope(); });
+
+function openEnvelope() {
+  overlay.classList.add('opening');
+  setTimeout(() => {
+    overlay.style.display = 'none';
+    mainContent.classList.add('visible');
+    initParticles();
+  }, 1000);
+}
+
+// ===== NAV SCROLL =====
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ===== COUNTDOWN =====
+const eventDate = new Date('2026-06-15T20:00:00+04:00');
+
+function pad(n) { return String(n).padStart(2, '0'); }
+
+function tick(id, val, prev) {
+  const el = document.getElementById(id);
+  const newVal = pad(val);
+  if (el.textContent !== newVal) {
+    el.textContent = newVal;
+    el.classList.remove('tick');
+    void el.offsetWidth;
+    el.classList.add('tick');
+  }
+}
+
+const prevVals = {};
+
+function updateCountdown() {
+  const now = new Date();
+  const diff = eventDate - now;
+
+  if (diff <= 0) {
+    document.getElementById('countdown-grid').style.display = 'none';
+    document.getElementById('event-started').style.display = 'block';
+    return;
+  }
+
+  const days    = Math.floor(diff / 86400000);
+  const hours   = Math.floor((diff % 86400000) / 3600000);
+  const minutes = Math.floor((diff % 3600000) / 60000);
+  const seconds = Math.floor((diff % 60000) / 1000);
+
+  tick('cd-days',    days,    prevVals.days);
+  tick('cd-hours',   hours,   prevVals.hours);
+  tick('cd-minutes', minutes, prevVals.minutes);
+  tick('cd-seconds', seconds, prevVals.seconds);
+
+  prevVals.days = days; prevVals.hours = hours;
+  prevVals.minutes = minutes; prevVals.seconds = seconds;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ===== RSVP / WHATSAPP =====
+function handleRSVP() {
+  const nameInput = document.getElementById('rsvp-name');
+  const name = nameInput.value.trim();
+
+  if (!name) {
+    nameInput.style.borderColor = 'rgba(255, 100, 100, 0.6)';
+    nameInput.focus();
+    setTimeout(() => { nameInput.style.borderColor = ''; }, 2000);
+    return;
+  }
+
+  const attending = document.querySelector('input[name="attendance"]:checked').value === 'yes';
+  const phone = '995579089779';
+
+  let msg;
+  if (attending) {
+    msg = `გამარჯობა, ვადასტურებ რომ ვესწრები ბოლო ზარს 2026`;
+  } else {
+    msg = `გამარჯობა, ვერ ვესწრები ბოლო ზარს 2026`;
+  }
+
+  const encoded = encodeURIComponent(msg);
+  const url = `https://wa.me/${phone}?text=${encoded}`;
+  window.open(url, '_blank');
+}
+
+// ===== SCROLL REVEAL =====
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+reveals.forEach(el => revealObserver.observe(el));
+
+// ===== GOLD PARTICLES =====
+function initParticles() {
+  const canvas = document.getElementById('particles-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const particles = Array.from({ length: 60 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 3 + 1,
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: -Math.random() * 0.6 - 0.2,
+    alpha: Math.random() * 0.6 + 0.1,
+    gold: Math.random() > 0.4,
+  }));
+
+  function drawParticle(p) {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    const color = p.gold
+      ? `rgba(201, 168, 76, ${p.alpha})`
+      : `rgba(123, 167, 188, ${p.alpha * 0.7})`;
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  let animId;
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.alpha += (Math.random() - 0.5) * 0.01;
+      p.alpha = Math.max(0.05, Math.min(0.7, p.alpha));
+      if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
+      if (p.x < -10 || p.x > canvas.width + 10) { p.x = Math.random() * canvas.width; }
+      drawParticle(p);
+    });
+    animId = requestAnimationFrame(animate);
+  }
+
+  // Start particles when closing section is visible
+  const closingObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        if (!animId) animate();
+      } else {
+        if (animId) { cancelAnimationFrame(animId); animId = null; }
+      }
+    });
+  }, { threshold: 0.1 });
+
+  const closing = document.getElementById('closing');
+  if (closing) closingObserver.observe(closing);
+}
+</script>
+</body>
+</html>
